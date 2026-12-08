@@ -1,0 +1,19 @@
+# Render Blueprint for Backend API
+# https://render.com/docs/blueprint-spec
+
+services:
+  - type: web
+    name: mrr-api
+    env: docker
+    dockerfilePath: Dockerfile
+    rootDir: .
+    autoDeploy: true
+    envVars:
+      - key: GOOGLE_CLOUD_PROJECT_ID
+        value: <your-project-id>
+      - key: BQ_DATASET_ID
+        value: <your-dataset-id>
+      - key: GOOGLE_APPLICATION_CREDENTIALS
+        value: service-account-key.json
+      - key: STRIPE_TEST_SECRET_KEY
+        value: <your-stripe-key>
